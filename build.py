@@ -60,6 +60,18 @@ TOOLS = load_tools()
 
 # ---------- shared pieces ----------
 
+def hero_svg():
+    lines = "".join(
+        f'<line x1="{NODES[a][0]}" y1="{NODES[a][1]}" x2="{NODES[b][0]}" y2="{NODES[b][1]}"/>'
+        for a, b in EDGES)
+    dots = "".join(f'<circle cx="{x}" cy="{y}" r="4"/>' for x, y in NODES)
+    sx, sy = NODES[4]
+    return ('<svg class="net" viewBox="0 0 320 240" aria-hidden="true" focusable="false">'
+            f'<g class="edges">{lines}</g><g class="nodes">{dots}'
+            f'<circle class="status" cx="{sx}" cy="{sy}" r="6"/></g></svg>')
+
+
+# Unused: text-art note experiment, kept out of the hero.
 # Hero art: a beamed pair of eighth notes drawn as text characters.
 # Shapes are in grid units. ("ellipse", cx, cy, rx, ry) or ("seg", x1, y1, x2, y2, half_thickness).
 ART_W, ART_H = 46, 40
@@ -230,7 +242,7 @@ def home():
       <a class="btn btn-ghost" href="/contact/">Request a tool</a>
     </p>
   </div>
-  {note_art()}
+  {hero_svg()}
 </section>
 
 <section class="section" aria-labelledby="featured-h">
