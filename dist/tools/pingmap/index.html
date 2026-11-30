@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("nvt-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<title>pingmap | nvtwork</title>
+<meta name="description" content="Pings a list of hosts in parallel and prints latency and packet loss as a table.">
+
+<link rel="canonical" href="https://www.nvtwork.example/tools/pingmap/">
+<meta property="og:title" content="pingmap | nvtwork">
+<meta property="og:description" content="Pings a list of hosts in parallel and prints latency and packet loss as a table.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.nvtwork.example/tools/pingmap/">
+<meta property="og:site_name" content="nvtwork">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><svg class="logo" width="30" height="22" viewBox="0 0 30 22" aria-hidden="true" focusable="false"><path d="M5 11 L15 5 L25 11 L15 17 Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="11" r="2.8" fill="var(--accent)"/><circle cx="15" cy="5" r="2.2" fill="currentColor"/><circle cx="25" cy="11" r="2.2" fill="currentColor"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/></svg><span class="mono">nvtwork</span></a>
+    <nav aria-label="Main"><ul><li><a href="/tools/" aria-current="page">Tools</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+    <button type="button" class="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<p class="crumbs"><a href="/tools/">Tools</a> / <span class="mono">pingmap</span></p>
+<header class="page-head">
+  <p class="eyebrow"><span class="tag">diagnostics</span></p>
+  <h1 class="mono">pingmap</h1>
+  <p class="lead">Pings a list of hosts in parallel and prints latency and packet loss as a table.</p>
+  <p class="meta-row small"><span class="status-pill"><span class="dot" aria-hidden="true"></span>beta</span><span class="mono">v0.4.1</span></p>
+</header>
+<p class="callout"><strong>Use this when…</strong> you suspect loss somewhere on a path and need numbers rather than guesses.</p>
+
+<section class="section" aria-labelledby="what-h">
+  <h2 id="what-h">What it does</h2>
+  <p>pingmap sends a set number of ICMP echo requests to each target at the same time, then prints the minimum, average, and maximum round-trip time along with the loss rate. Use it to compare a gateway, an upstream DNS server, and a local NAS in one run. Results can also be saved as CSV for later comparison.</p>
+  <h2>Who it's for</h2>
+  <p>Network admins, home-lab owners, and anyone chasing intermittent slowness.</p>
+</section>
+
+<section class="section" aria-labelledby="example-h">
+  <h2 id="example-h">Example</h2>
+  <figure class="code"><figcaption><span class="mono">Run this</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>pingmap --count 20 gw.lan 1.1.1.1 nas.lan</code></pre></figure>
+  <h2>Demo</h2>
+  <figure class="demo"><figcaption><span class="mono">Example output</span></figcaption><pre tabindex="0"><code>$ pingmap --count 20 gw.lan 1.1.1.1 nas.lan
+TARGET      SENT  LOSS   MIN    AVG    MAX
+gw.lan        20    0%   0.4    0.6    1.1 ms
+1.1.1.1       20    5%  11.2   12.0   19.8 ms
+nas.lan       20    0%   0.5    0.7    2.3 ms</code></pre></figure>
+</section>
+
+<section class="section" aria-labelledby="install-h">
+  <h2 id="install-h">Install</h2>
+  <figure class="code"><figcaption><span class="mono">Step 1</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>pip install pingmap</code></pre></figure>
+</section>
+
+<section class="section" aria-labelledby="usage-h">
+  <h2 id="usage-h">Usage</h2>
+  <dl class="usage"><div class="usage-item"><dt><code>pingmap host1 host2</code></dt><dd>Ping each host with the default of 10 requests.</dd></div><div class="usage-item"><dt><code>pingmap --count 20 host1</code></dt><dd>Send 20 requests per host.</dd></div><div class="usage-item"><dt><code>pingmap --csv results.csv host1</code></dt><dd>Save results to a CSV file.</dd></div></dl>
+</section>
+
+<section class="section" aria-labelledby="log-h">
+  <h2 id="log-h">Changelog</h2>
+  <ol class="changelog"><li><span class="mono">v0.4.1</span><time datetime="2026-11-03">2026-11-03</time><ul><li>Fixed rounding in the loss column.</li></ul></li><li><span class="mono">v0.4.0</span><time datetime="2026-08-21">2026-08-21</time><ul><li>Parallel probing.</li><li>CSV export.</li></ul></li></ol>
+</section>
+
+<p><a href="/tools/">← All tools</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>nvtwork builds small, documented tools for people who run networks. <a href="/contact/">Get in touch</a>.</p>
+    <p class="mono small">&copy; 2026 nvtwork</p>
+  </div>
+</footer>
+</body>
+</html>

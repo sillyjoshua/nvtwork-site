@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("nvt-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<title>portwatch | nvtwork</title>
+<meta name="description" content="Checks TCP ports from a plain-text list and reports the ones that stop answering.">
+
+<link rel="canonical" href="https://www.nvtwork.example/tools/portwatch/">
+<meta property="og:title" content="portwatch | nvtwork">
+<meta property="og:description" content="Checks TCP ports from a plain-text list and reports the ones that stop answering.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.nvtwork.example/tools/portwatch/">
+<meta property="og:site_name" content="nvtwork">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><svg class="logo" width="30" height="22" viewBox="0 0 30 22" aria-hidden="true" focusable="false"><path d="M5 11 L15 5 L25 11 L15 17 Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="11" r="2.8" fill="var(--accent)"/><circle cx="15" cy="5" r="2.2" fill="currentColor"/><circle cx="25" cy="11" r="2.2" fill="currentColor"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/></svg><span class="mono">nvtwork</span></a>
+    <nav aria-label="Main"><ul><li><a href="/tools/" aria-current="page">Tools</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+    <button type="button" class="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<p class="crumbs"><a href="/tools/">Tools</a> / <span class="mono">portwatch</span></p>
+<header class="page-head">
+  <p class="eyebrow"><span class="tag">monitoring</span></p>
+  <h1 class="mono">portwatch</h1>
+  <p class="lead">Checks TCP ports from a plain-text list and reports the ones that stop answering.</p>
+  <p class="meta-row small"><span class="status-pill"><span class="dot" aria-hidden="true"></span>stable</span><span class="mono">v1.2.0</span></p>
+</header>
+<p class="callout"><strong>Use this when…</strong> a service can fail quietly and you want to hear about it before a user does.</p>
+
+<section class="section" aria-labelledby="what-h">
+  <h2 id="what-h">What it does</h2>
+  <p>portwatch reads a list of host:port pairs, opens a TCP connection to each one, and records whether it answered and how long that took. Run it once for a snapshot, or on an interval to watch for changes. It exits with a non-zero code when a check fails, so it works in cron jobs and CI.</p>
+  <h2>Who it's for</h2>
+  <p>Sysadmins and home-lab users who run more than a handful of services.</p>
+</section>
+
+<section class="section" aria-labelledby="example-h">
+  <h2 id="example-h">Example</h2>
+  <figure class="code"><figcaption><span class="mono">Run this</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>portwatch check hosts.txt --interval 60</code></pre></figure>
+  <h2>Demo</h2>
+  <figure class="demo"><figcaption><span class="mono">Example output</span></figcaption><pre tabindex="0"><code>$ portwatch check hosts.txt
+web01:443      ok      12 ms
+db01:5432      FAIL    timeout after 2000 ms
+cache01:6379   ok      3 ms
+
+1 of 3 checks failed. Exit code 1.</code></pre></figure>
+</section>
+
+<section class="section" aria-labelledby="install-h">
+  <h2 id="install-h">Install</h2>
+  <figure class="code"><figcaption><span class="mono">Step 1</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>pip install portwatch</code></pre></figure><figure class="code"><figcaption><span class="mono">Step 2</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>portwatch init hosts.txt</code></pre></figure>
+</section>
+
+<section class="section" aria-labelledby="usage-h">
+  <h2 id="usage-h">Usage</h2>
+  <dl class="usage"><div class="usage-item"><dt><code>portwatch check hosts.txt</code></dt><dd>Run one check and print the result.</dd></div><div class="usage-item"><dt><code>portwatch check hosts.txt --interval 60</code></dt><dd>Repeat the check every 60 seconds.</dd></div><div class="usage-item"><dt><code>portwatch check hosts.txt --json</code></dt><dd>Print machine-readable output for scripts.</dd></div></dl>
+</section>
+
+<section class="section" aria-labelledby="log-h">
+  <h2 id="log-h">Changelog</h2>
+  <ol class="changelog"><li><span class="mono">v1.2.0</span><time datetime="2026-10-14">2026-10-14</time><ul><li>Added --json output for scripts.</li><li>Timeouts are now set per host.</li></ul></li><li><span class="mono">v1.1.0</span><time datetime="2026-07-02">2026-07-02</time><ul><li>Added --interval mode.</li></ul></li><li><span class="mono">v1.0.0</span><time datetime="2026-04-20">2026-04-20</time><ul><li>First release.</li></ul></li></ol>
+</section>
+
+<p><a href="/tools/">← All tools</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>nvtwork builds small, documented tools for people who run networks. <a href="/contact/">Get in touch</a>.</p>
+    <p class="mono small">&copy; 2026 nvtwork</p>
+  </div>
+</footer>
+</body>
+</html>

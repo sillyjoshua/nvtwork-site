@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("nvt-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<title>Contact | nvtwork</title>
+<meta name="description" content="Contact nvtwork with questions, bug reports, or tool requests, or find us on GitHub.">
+
+<link rel="canonical" href="https://www.nvtwork.example/contact/">
+<meta property="og:title" content="Contact | nvtwork">
+<meta property="og:description" content="Contact nvtwork with questions, bug reports, or tool requests, or find us on GitHub.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.nvtwork.example/contact/">
+<meta property="og:site_name" content="nvtwork">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><svg class="logo" width="30" height="22" viewBox="0 0 30 22" aria-hidden="true" focusable="false"><path d="M5 11 L15 5 L25 11 L15 17 Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="11" r="2.8" fill="var(--accent)"/><circle cx="15" cy="5" r="2.2" fill="currentColor"/><circle cx="25" cy="11" r="2.2" fill="currentColor"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/></svg><span class="mono">nvtwork</span></a>
+    <nav aria-label="Main"><ul><li><a href="/tools/">Tools</a></li><li><a href="/about/">About</a></li><li><a href="/contact/" aria-current="page">Contact</a></li></ul></nav>
+    <button type="button" class="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<header class="page-head">
+  <p class="eyebrow mono">Contact</p>
+  <h1>Get in touch</h1>
+  <p class="lead">Questions, bug reports, and tool requests all go through the form. We reply by email.</p>
+</header>
+<div class="two-col">
+  <form class="form" action="https://formspree.io/f/your-form-id" method="post">
+    <div class="field">
+      <label for="f-name">Name</label>
+      <input id="f-name" name="name" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="f-email">Email <span class="muted">(required)</span></label>
+      <input id="f-email" name="email" type="email" required autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="f-type">What is this about?</label>
+      <select id="f-type" name="type">
+        <option>Question</option>
+        <option>Bug report</option>
+        <option>Tool request</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-msg">Message <span class="muted">(required)</span></label>
+      <textarea id="f-msg" name="message" rows="6" required></textarea>
+    </div>
+    <div class="hp" aria-hidden="true">
+      <label>Leave this field empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <p><button class="btn" type="submit">Send message</button></p>
+  </form>
+
+  <aside class="side" aria-labelledby="community-h">
+    <h2 id="community-h">Community</h2>
+    <ul class="plain">
+      <li><a href="https://github.com/nvtwork">Repositories on GitHub</a></li>
+      <li><a href="https://github.com/nvtwork/nvtwork/discussions">Discussions</a></li>
+      <li><a href="https://github.com/nvtwork/nvtwork/issues/new">Open an issue</a></li>
+    </ul>
+    <h2>Tools</h2>
+    <ul class="plain"><li><a href="/tools/portwatch/">portwatch</a></li><li><a href="/tools/cfgdiff/">cfgdiff</a></li><li><a href="/tools/pingmap/">pingmap</a></li></ul>
+  </aside>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>nvtwork builds small, documented tools for people who run networks. <a href="/contact/">Get in touch</a>.</p>
+    <p class="mono small">&copy; 2026 nvtwork</p>
+  </div>
+</footer>
+</body>
+</html>

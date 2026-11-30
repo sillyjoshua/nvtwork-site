@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("nvt-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<title>cfgdiff | nvtwork</title>
+<meta name="description" content="Compares two config files and shows only the settings that differ.">
+
+<link rel="canonical" href="https://www.nvtwork.example/tools/cfgdiff/">
+<meta property="og:title" content="cfgdiff | nvtwork">
+<meta property="og:description" content="Compares two config files and shows only the settings that differ.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.nvtwork.example/tools/cfgdiff/">
+<meta property="og:site_name" content="nvtwork">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><svg class="logo" width="30" height="22" viewBox="0 0 30 22" aria-hidden="true" focusable="false"><path d="M5 11 L15 5 L25 11 L15 17 Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="11" r="2.8" fill="var(--accent)"/><circle cx="15" cy="5" r="2.2" fill="currentColor"/><circle cx="25" cy="11" r="2.2" fill="currentColor"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/></svg><span class="mono">nvtwork</span></a>
+    <nav aria-label="Main"><ul><li><a href="/tools/" aria-current="page">Tools</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+    <button type="button" class="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<p class="crumbs"><a href="/tools/">Tools</a> / <span class="mono">cfgdiff</span></p>
+<header class="page-head">
+  <p class="eyebrow"><span class="tag">configuration</span></p>
+  <h1 class="mono">cfgdiff</h1>
+  <p class="lead">Compares two config files and shows only the settings that differ.</p>
+  <p class="meta-row small"><span class="status-pill"><span class="dot" aria-hidden="true"></span>stable</span><span class="mono">v0.9.3</span></p>
+</header>
+<p class="callout"><strong>Use this when…</strong> two machines should match and you need to find the difference quickly.</p>
+
+<section class="section" aria-labelledby="what-h">
+  <h2 id="what-h">What it does</h2>
+  <p>cfgdiff parses two config files, ignores comments and line order, and prints the settings that are missing or different. It understands key-value formats such as sshd_config, nginx-style blocks, and .env files. Use --ignore to skip keys that are expected to differ, like hostnames.</p>
+  <h2>Who it's for</h2>
+  <p>Anyone who keeps the same service on several hosts and has been burned by config drift.</p>
+</section>
+
+<section class="section" aria-labelledby="example-h">
+  <h2 id="example-h">Example</h2>
+  <figure class="code"><figcaption><span class="mono">Run this</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>cfgdiff sshd_config.prod sshd_config.staging</code></pre></figure>
+  <h2>Demo</h2>
+  <figure class="demo"><figcaption><span class="mono">Example output</span></figcaption><pre tabindex="0"><code>$ cfgdiff sshd_config.prod sshd_config.staging
+- PermitRootLogin no
++ PermitRootLogin yes
+- MaxAuthTries 3
+
+2 differences (comments and ordering ignored)</code></pre></figure>
+</section>
+
+<section class="section" aria-labelledby="install-h">
+  <h2 id="install-h">Install</h2>
+  <figure class="code"><figcaption><span class="mono">Step 1</span><button type="button" class="copy">Copy</button></figcaption><pre tabindex="0"><code>pip install cfgdiff</code></pre></figure>
+</section>
+
+<section class="section" aria-labelledby="usage-h">
+  <h2 id="usage-h">Usage</h2>
+  <dl class="usage"><div class="usage-item"><dt><code>cfgdiff a.conf b.conf</code></dt><dd>Show differing settings between two files.</dd></div><div class="usage-item"><dt><code>cfgdiff a.conf b.conf --ignore Hostname,ListenAddress</code></dt><dd>Skip the listed keys.</dd></div><div class="usage-item"><dt><code>cfgdiff a.conf b.conf --format unified</code></dt><dd>Print output in unified-diff style.</dd></div></dl>
+</section>
+
+<section class="section" aria-labelledby="log-h">
+  <h2 id="log-h">Changelog</h2>
+  <ol class="changelog"><li><span class="mono">v0.9.3</span><time datetime="2026-09-08">2026-09-08</time><ul><li>Fixed handling of quoted values in .env files.</li></ul></li><li><span class="mono">v0.9.0</span><time datetime="2026-05-19">2026-05-19</time><ul><li>Added --ignore and unified output.</li><li>Added nginx-style block parsing.</li></ul></li></ol>
+</section>
+
+<p><a href="/tools/">← All tools</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>nvtwork builds small, documented tools for people who run networks. <a href="/contact/">Get in touch</a>.</p>
+    <p class="mono small">&copy; 2026 nvtwork</p>
+  </div>
+</footer>
+</body>
+</html>

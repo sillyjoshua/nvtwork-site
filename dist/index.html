@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("nvt-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<title>nvtwork: practical tools for network work</title>
+<meta name="description" content="nvtwork builds small, documented tools for monitoring, configuration checks, and diagnostics.">
+
+<link rel="canonical" href="https://www.nvtwork.example/">
+<meta property="og:title" content="nvtwork: practical tools for network work">
+<meta property="og:description" content="nvtwork builds small, documented tools for monitoring, configuration checks, and diagnostics.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.nvtwork.example/">
+<meta property="og:site_name" content="nvtwork">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><svg class="logo" width="30" height="22" viewBox="0 0 30 22" aria-hidden="true" focusable="false"><path d="M5 11 L15 5 L25 11 L15 17 Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="11" r="2.8" fill="var(--accent)"/><circle cx="15" cy="5" r="2.2" fill="currentColor"/><circle cx="25" cy="11" r="2.2" fill="currentColor"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/></svg><span class="mono">nvtwork</span></a>
+    <nav aria-label="Main"><ul><li><a href="/tools/">Tools</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+    <button type="button" class="theme-toggle" aria-pressed="false" hidden>Dark mode</button>
+  </div>
+</header>
+<main id="main" class="wrap">
+
+<section class="hero">
+  <div>
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span class="mono">3 tools · all documented</span></p>
+    <h1>Small tools for people who run networks.</h1>
+    <p class="lead">Our mission: solve one network problem at a time, with tools you can read, trust, and run.</p>
+    <p class="cta-row">
+      <a class="btn" href="/tools/">Browse the tools</a>
+      <a class="btn btn-ghost" href="/contact/">Request a tool</a>
+    </p>
+  </div>
+  <svg class="net" viewBox="0 0 320 240" aria-hidden="true" focusable="false"><g class="edges"><line x1="40" y1="60" x2="140" y2="110"/><line x1="140" y1="110" x2="260" y2="60"/><line x1="140" y1="110" x2="90" y2="190"/><line x1="260" y1="60" x2="230" y2="190"/><line x1="90" y1="190" x2="230" y2="190"/><line x1="40" y1="60" x2="160" y2="30"/><line x1="160" y1="30" x2="260" y2="60"/></g><g class="nodes"><circle cx="40" cy="60" r="4"/><circle cx="140" cy="110" r="4"/><circle cx="260" cy="60" r="4"/><circle cx="90" cy="190" r="4"/><circle cx="230" cy="190" r="4"/><circle cx="160" cy="30" r="4"/><circle class="status" cx="230" cy="190" r="6"/></g></svg>
+</section>
+
+<section class="section" aria-labelledby="featured-h">
+  <h2 id="featured-h">Featured tools</h2>
+  <div class="grid"><article class="card" data-cat="monitoring"><div class="card-top"><span class="tag">monitoring</span><span class="mono small">v1.2.0</span></div><h3><a href="/tools/portwatch/">portwatch</a></h3><p class="summary">Checks TCP ports from a plain-text list and reports the ones that stop answering.</p><p class="use"><strong>Use this when…</strong> a service can fail quietly and you want to hear about it before a user does.</p><p class="card-link"><a href="/tools/portwatch/">Read the docs <span aria-hidden="true">→</span></a></p></article><article class="card" data-cat="configuration"><div class="card-top"><span class="tag">configuration</span><span class="mono small">v0.9.3</span></div><h3><a href="/tools/cfgdiff/">cfgdiff</a></h3><p class="summary">Compares two config files and shows only the settings that differ.</p><p class="use"><strong>Use this when…</strong> two machines should match and you need to find the difference quickly.</p><p class="card-link"><a href="/tools/cfgdiff/">Read the docs <span aria-hidden="true">→</span></a></p></article><article class="card" data-cat="diagnostics"><div class="card-top"><span class="tag">diagnostics</span><span class="mono small">v0.4.1</span></div><h3><a href="/tools/pingmap/">pingmap</a></h3><p class="summary">Pings a list of hosts in parallel and prints latency and packet loss as a table.</p><p class="use"><strong>Use this when…</strong> you suspect loss somewhere on a path and need numbers rather than guesses.</p><p class="card-link"><a href="/tools/pingmap/">Read the docs <span aria-hidden="true">→</span></a></p></article></div>
+  <p><a href="/tools/">See all tools →</a></p>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+  <h2 id="how-h">How we work</h2>
+  <ol class="steps">
+    <li><h3>Start with a real problem</h3><p>Every tool begins with a task someone repeats by hand. If we can't name the task, we don't build the tool.</p></li>
+    <li><h3>Build the smallest useful thing</h3><p>One job, done well, with sensible defaults and no setup beyond install.</p></li>
+    <li><h3>Document before release</h3><p>No tool ships without usage steps, a worked example, and a changelog.</p></li>
+  </ol>
+</section>
+
+<section class="section" aria-labelledby="cta-h">
+  <h2 id="cta-h">Have a task we should automate?</h2>
+  <p>Tell us what you check by hand every week. Send us the one you repeat most.</p>
+  <p><a class="btn" href="/contact/">Send a tool request</a></p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>nvtwork builds small, documented tools for people who run networks. <a href="/contact/">Get in touch</a>.</p>
+    <p class="mono small">&copy; 2026 nvtwork</p>
+  </div>
+</footer>
+</body>
+</html>
