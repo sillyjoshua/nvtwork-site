@@ -6,6 +6,7 @@ Standard library only. Usage:  python3 build.py
 import datetime
 import html
 import json
+import math
 import pathlib
 import shutil
 
@@ -59,15 +60,68 @@ TOOLS = load_tools()
 
 # ---------- shared pieces ----------
 
-def hero_svg():
-    lines = "".join(
-        f'<line x1="{NODES[a][0]}" y1="{NODES[a][1]}" x2="{NODES[b][0]}" y2="{NODES[b][1]}"/>'
-        for a, b in EDGES)
-    dots = "".join(f'<circle cx="{x}" cy="{y}" r="4"/>' for x, y in NODES)
-    sx, sy = NODES[4]
-    return ('<svg class="net" viewBox="0 0 320 240" aria-hidden="true" focusable="false">'
-            f'<g class="edges">{lines}</g><g class="nodes">{dots}'
-            f'<circle class="status" cx="{sx}" cy="{sy}" r="6"/></g></svg>')
+# Hero art: a beamed pair of eighth notes drawn as text characters.
+# Shapes are in grid units. ("ellipse", cx, cy, rx, ry) or ("seg", x1, y1, x2, y2, half_thickness).
+ART_W, ART_H = 46, 40
+ART_SHAPES = [
+    ("ellipse", 10.0, 31.0, 5.6, 4.2),   # left note head
+    ("ellipse", 34.0, 27.0, 5.6, 4.2),   # right note head
+    ("seg", 14.6, 30.0, 14.6, 6.0, 2.4), # left stem
+    ("seg", 38.6, 26.0, 38.6, 2.0, 2.4), # right stem
+    ("seg", 14.6, 7.5, 38.6, 2.8, 2.6),  # main beam
+    ("seg", 14.6, 11.5, 38.6, 6.8, 1.4), # second beam
+]
+
+
+def _art_depth(x, y):
+    """How far inside the strokes a cell is. Zero or less means empty."""
+    best = 0.0
+    for shape in ART_SHAPES:
+        if shape[0] == "ellipse":
+            _, cx, cy, rx, ry = shape
+            r = math.hypot((x - cx) / rx, (y - cy) / ry)
+            best = max(best, (1.15 - r) * 4.0)
+        else:
+            _, x1, y1, x2, y2, half = shape
+            dx, dy = x2 - x1, y2 - y1
+            t = max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)))
+            dist = math.hypot(x - (x1 + t * dx), y - (y1 + t * dy))
+            best = max(best, half + 0.5 - dist)
+    return best
+
+
+def _art_cell(x, y):
+    depth = _art_depth(x, y)
+    if depth <= 0:
+        return None, False
+    noise = ((x * 73856093) ^ (y * 19349663)) % 1000 / 1000
+    if depth >= 2.2:
+        ch = "#"
+    elif depth >= 1.4:
+        ch = "0"
+    elif depth >= 0.7:
+        ch = "+"
+    else:
+        if noise < 0.45:  # thin the outer edge so it reads as text, not a solid shape
+            return None, False
+        ch = "."
+    hot = depth >= 1.4 and ((x * 31 + y * 17) % 11 == 0)
+    return ch, hot
+
+
+def note_art():
+    rows = []
+    for y in range(ART_H):
+        cells = []
+        for x in range(ART_W):
+            ch, hot = _art_cell(x, y)
+            if ch is None:
+                cells.append(" ")
+            else:
+                cls = ' class="hot"' if hot else ""
+                cells.append(f"<span{cls}>{esc(ch)}</span>")
+        rows.append("".join(cells))
+    return ('<pre class="art" aria-hidden="true">' + "\n".join(rows) + "</pre>")
 
 
 def nav_html(active):
@@ -176,7 +230,7 @@ def home():
       <a class="btn btn-ghost" href="/contact/">Request a tool</a>
     </p>
   </div>
-  {hero_svg()}
+  {note_art()}
 </section>
 
 <section class="section" aria-labelledby="featured-h">
