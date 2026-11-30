@@ -1,82 +1,20 @@
 [
   {
-    "slug": "portwatch",
-    "name": "portwatch",
-    "category": "monitoring",
-    "summary": "Checks TCP ports from a plain-text list and reports the ones that stop answering.",
-    "use_when": "a service can fail quietly and you want to hear about it before a user does.",
-    "who": "Sysadmins and home-lab users who run more than a handful of services.",
-    "details": "portwatch reads a list of host:port pairs, opens a TCP connection to each one, and records whether it answered and how long that took. Run it once for a snapshot, or on an interval to watch for changes. It exits with a non-zero code when a check fails, so it works in cron jobs and CI.",
-    "version": "1.2.0",
-    "status": "stable",
+    "slug": "rdtp",
+    "name": "rdtp",
+    "category": "protocol",
+    "summary": "A network protocol that works like HTTPS.",
+    "use_when": "you want a secure request-and-response protocol like HTTPS for your own service.",
+    "who": "Developers building services that need an HTTPS-style protocol.",
+    "details": "rdtp is a network protocol that works like HTTPS. Full documentation is on the project site.",
+    "homepage": "https://rdtpapp.vercel.app",
+    "version": "0.1.0",
+    "status": "active",
     "featured": true,
-    "example": "portwatch check hosts.txt --interval 60",
-    "install": [
-      "pip install portwatch",
-      "portwatch init hosts.txt"
-    ],
-    "usage": [
-      { "command": "portwatch check hosts.txt", "description": "Run one check and print the result." },
-      { "command": "portwatch check hosts.txt --interval 60", "description": "Repeat the check every 60 seconds." },
-      { "command": "portwatch check hosts.txt --json", "description": "Print machine-readable output for scripts." }
-    ],
-    "demo": "$ portwatch check hosts.txt\nweb01:443      ok      12 ms\ndb01:5432      FAIL    timeout after 2000 ms\ncache01:6379   ok      3 ms\n\n1 of 3 checks failed. Exit code 1.",
-    "changelog": [
-      { "version": "1.2.0", "date": "2026-10-14", "changes": ["Added --json output for scripts.", "Timeouts are now set per host."] },
-      { "version": "1.1.0", "date": "2026-07-02", "changes": ["Added --interval mode."] },
-      { "version": "1.0.0", "date": "2026-04-20", "changes": ["First release."] }
-    ]
-  },
-  {
-    "slug": "cfgdiff",
-    "name": "cfgdiff",
-    "category": "configuration",
-    "summary": "Compares two config files and shows only the settings that differ.",
-    "use_when": "two machines should match and you need to find the difference quickly.",
-    "who": "Anyone who keeps the same service on several hosts and has been burned by config drift.",
-    "details": "cfgdiff parses two config files, ignores comments and line order, and prints the settings that are missing or different. It understands key-value formats such as sshd_config, nginx-style blocks, and .env files. Use --ignore to skip keys that are expected to differ, like hostnames.",
-    "version": "0.9.3",
-    "status": "stable",
-    "featured": true,
-    "example": "cfgdiff sshd_config.prod sshd_config.staging",
-    "install": [
-      "pip install cfgdiff"
-    ],
-    "usage": [
-      { "command": "cfgdiff a.conf b.conf", "description": "Show differing settings between two files." },
-      { "command": "cfgdiff a.conf b.conf --ignore Hostname,ListenAddress", "description": "Skip the listed keys." },
-      { "command": "cfgdiff a.conf b.conf --format unified", "description": "Print output in unified-diff style." }
-    ],
-    "demo": "$ cfgdiff sshd_config.prod sshd_config.staging\n- PermitRootLogin no\n+ PermitRootLogin yes\n- MaxAuthTries 3\n\n2 differences (comments and ordering ignored)",
-    "changelog": [
-      { "version": "0.9.3", "date": "2026-09-08", "changes": ["Fixed handling of quoted values in .env files."] },
-      { "version": "0.9.0", "date": "2026-05-19", "changes": ["Added --ignore and unified output.", "Added nginx-style block parsing."] }
-    ]
-  },
-  {
-    "slug": "pingmap",
-    "name": "pingmap",
-    "category": "diagnostics",
-    "summary": "Pings a list of hosts in parallel and prints latency and packet loss as a table.",
-    "use_when": "you suspect loss somewhere on a path and need numbers rather than guesses.",
-    "who": "Network admins, home-lab owners, and anyone chasing intermittent slowness.",
-    "details": "pingmap sends a set number of ICMP echo requests to each target at the same time, then prints the minimum, average, and maximum round-trip time along with the loss rate. Use it to compare a gateway, an upstream DNS server, and a local NAS in one run. Results can also be saved as CSV for later comparison.",
-    "version": "0.4.1",
-    "status": "beta",
-    "featured": true,
-    "example": "pingmap --count 20 gw.lan 1.1.1.1 nas.lan",
-    "install": [
-      "pip install pingmap"
-    ],
-    "usage": [
-      { "command": "pingmap host1 host2", "description": "Ping each host with the default of 10 requests." },
-      { "command": "pingmap --count 20 host1", "description": "Send 20 requests per host." },
-      { "command": "pingmap --csv results.csv host1", "description": "Save results to a CSV file." }
-    ],
-    "demo": "$ pingmap --count 20 gw.lan 1.1.1.1 nas.lan\nTARGET      SENT  LOSS   MIN    AVG    MAX\ngw.lan        20    0%   0.4    0.6    1.1 ms\n1.1.1.1       20    5%  11.2   12.0   19.8 ms\nnas.lan       20    0%   0.5    0.7    2.3 ms",
-    "changelog": [
-      { "version": "0.4.1", "date": "2026-11-03", "changes": ["Fixed rounding in the loss column."] },
-      { "version": "0.4.0", "date": "2026-08-21", "changes": ["Parallel probing.", "CSV export."] }
-    ]
+    "example": "Read the project site: https://rdtpapp.vercel.app",
+    "install": [],
+    "usage": [],
+    "demo": "Demo coming soon. See the project site for examples.",
+    "changelog": []
   }
 ]

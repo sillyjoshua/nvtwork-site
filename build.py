@@ -252,6 +252,7 @@ def tool_page(tool):
   <p>{esc(tool["details"])}</p>
   <h2>Who it's for</h2>
   <p>{esc(tool["who"])}</p>
+  {('<p><a href="' + esc(tool["homepage"]) + '">Project site →</a></p>') if tool.get("homepage") else ""}
 </section>
 
 <section class="section" aria-labelledby="example-h">
